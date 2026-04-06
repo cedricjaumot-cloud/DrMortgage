@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrMortgage · La plateforme de simulation hypothécaire pour les professionnels</title>
+<meta name="description" content="DrMortgage offre aux agences immobilières, promoteurs et courtiers une suite d'outils de simulation hypothécaire intégrable. Générez des leads qualifiés, accompagnez vos clients dès la première visite.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E1B2E;
+  --ink2: #1B3A5C;
+  --ink3: #4A6580;
+  --ink4: #8AA0B8;
+  --paper: #F5F3EF;
+  --paper2: #EDE9E2;
+  --paper3: #DDD8CE;
+  --blue: #2E6A96;
+  --blue2: #4A90B8;
+  --blue3: #7AB4D4;
+  --blue-pale: #E0EEF7;
+  --blue-pale2: #C8DFF0;
+  --white: #fff;
+  --success: #1B5E3A;
+  --r: 4px;
+  --r2: 8px;
+  --r3: 12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+/* ── NAV ── */
+nav{background:var(--ink);height:60px;display:flex;align-items:center;padding:0 6%;position:sticky;top:0;z-index:100;gap:24px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--white);letter-spacing:.02em;flex-shrink:0;}
+.nav-logo span{color:var(--blue3);}
+.nav-links{display:flex;gap:24px;margin-left:auto;}
+.nav-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--blue3);}
+.nav-cta{background:var(--blue2);color:var(--white)!important;padding:7px 18px;border-radius:var(--r);font-weight:500!important;transition:background .2s!important;}
+.nav-cta:hover{background:var(--blue3)!important;}
+.nav-pill{background:rgba(74,144,184,.15);color:var(--blue3)!important;border:1px solid rgba(74,144,184,.25);padding:5px 12px;border-radius:20px;font-size:12px!important;}
+
+/* ── HERO ── */
+.hero{background:var(--ink);min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:80px 6%;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:-80px;right:-80px;width:600px;height:600px;border-radius:50%;background:rgba(74,144,184,.06);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-120px;left:10%;width:400px;height:400px;border-radius:50%;background:rgba(27,58,92,.5);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:820px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;}
+.hero-kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2);}
+.hero-kicker span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue3);font-weight:500;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,72px);font-weight:600;color:var(--white);line-height:1.08;margin-bottom:24px;}
+.hero h1 em{color:var(--blue3);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.55);font-size:17px;font-weight:300;max-width:580px;margin-bottom:44px;line-height:1.7;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+.btn-primary{padding:14px 28px;background:var(--blue2);color:var(--white);border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;letter-spacing:.03em;transition:background .2s,transform .1s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--blue3);transform:translateY(-1px);}
+.btn-secondary{padding:14px 28px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;cursor:pointer;letter-spacing:.03em;transition:border-color .2s,color .2s;text-decoration:none;display:inline-block;}
+.btn-secondary:hover{border-color:var(--blue3);color:var(--blue3);}
+.hero-logos{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.hero-logos-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.hero-logo-pill{padding:6px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:3px;font-size:12px;color:rgba(255,255,255,.45);font-weight:500;}
+.hero-stats-row{position:absolute;bottom:0;left:0;right:0;background:rgba(27,58,92,.6);border-top:1px solid rgba(74,144,184,.15);display:flex;padding:0 6%;}
+.hero-stat{flex:1;padding:20px 0;border-right:1px solid rgba(74,144,184,.1);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--blue3);}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,.4);font-weight:300;margin-top:2px;}
+
+/* ── SECTIONS ── */
+.section{padding:80px 6%;}
+.section-inner{max-width:1140px;margin:0 auto;}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue2);font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.kicker::before{content:'';width:20px;height:1px;background:var(--blue2);}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:600;color:var(--ink);line-height:1.15;margin-bottom:14px;}
+.lead{color:var(--ink3);font-size:16px;font-weight:300;line-height:1.75;max-width:620px;}
+
+/* ── HOW IT WORKS ── */
+.how-section{background:var(--white);}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper3);border-radius:var(--r3);overflow:hidden;margin-top:48px;}
+.step-card{background:var(--white);padding:36px 28px;position:relative;}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:600;color:var(--blue-pale2);line-height:1;margin-bottom:16px;}
+.step-title{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px;}
+.step-desc{font-size:14px;color:var(--ink3);font-weight:300;line-height:1.7;}
+.step-connector{position:absolute;top:48px;right:-12px;width:24px;height:24px;background:var(--white);border:1px solid var(--paper3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--blue2);z-index:1;}
+
+/* ── OUTILS ── */
+.tools-section{background:var(--paper);}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px;}
+.tool-card{background:var(--white);border:1px solid var(--paper3);border-radius:var(--r3);padding:32px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;position:relative;overflow:hidden;text-decoration:none;display:block;}
+.tool-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--blue2);transform:scaleY(0);transform-origin:bottom;transition:transform .25s;}
+.tool-card:hover{border-color:var(--blue-pale2);box-shadow:0 8px 32px rgba(14,27,46,.08);transform:translateY(-2px);}
+.tool-card:hover::before{transform:scaleY(1);}
+.tool-card.soon{opacity:.6;cursor:default;}
+.tool-card.soon:hover{transform:none;box-shadow:none;border-color:var(--paper3);}
+.tool-card.soon::before{display:none;}
+.tool-icon{width:44px;height:44px;background:var(--blue-pale);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;}
+.tool-name{font-size:17px;font-weight:500;color:var(--ink);margin-bottom:8px;}
+.tool-desc{font-size:13px;color:var(--ink3);font-weight:300;line-height:1.65;margin-bottom:16px;}
+.tool-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:3px;font-weight:500;}
+.tag-live{background:var(--blue-pale);color:var(--blue);}
+.tag-soon{background:var(--paper2);color:var(--ink4);}
+.tool-arrow{position:absolute;bottom:28px;right:28px;font-size:18px;color:var(--blue2);opacity:0;transition:opacity .2s,transform .2s;}
+.tool-card:hover .tool-arrow{opacity:1;transform:translateX(3px);}
+
+/* ── OFFRES ── */
+.pricing-section{background:var(--ink);}
+.pricing-section .h2{color:var(--white);}
+.pricing-section .lead{color:rgba(255,255,255,.5);}
+.pricing-section .kicker{color:var(--blue3);}
+.pricing-section .kicker::before{background:var(--blue3);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.pricing-card{background:rgba(255,255,255,.04);border:1px solid rgba(122,180,212,.12);border-radius:var(--r3);padding:32px;display:flex;flex-direction:column;}
+.pricing-card.featured{border-color:rgba(74,144,184,.4);background:rgba(74,144,184,.08);}
+.pricing-badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue3);font-weight:500;margin-bottom:16px;}
+.pricing-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--white);margin-bottom:4px;}
+.pricing-price{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--blue3);margin:16px 0 4px;}
+.pricing-price sub{font-size:16px;color:rgba(255,255,255,.35);font-family:'DM Sans',sans-serif;font-weight:300;}
+.pricing-period{font-size:12px;color:rgba(255,255,255,.3);margin-bottom:24px;}
+.pricing-features{flex:1;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.pricing-feature{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.6);font-weight:300;}
+.pricing-feature-dot{width:5px;height:5px;border-radius:50%;background:var(--blue2);margin-top:7px;flex-shrink:0;}
+.pricing-btn{display:block;text-align:center;padding:12px;border:1px solid rgba(122,180,212,.3);border-radius:var(--r);color:var(--blue3);font-size:13px;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s;text-decoration:none;}
+.pricing-btn:hover{background:var(--blue2);border-color:var(--blue2);color:var(--white);}
+.pricing-card.featured .pricing-btn{background:var(--blue2);border-color:var(--blue2);color:var(--white);}
+.pricing-card.featured .pricing-btn:hover{background:var(--blue3);}
+
+/* ── ABOUT ── */
+.about-section{background:var(--paper2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:48px;}
+.about-text{}
+.about-text p{font-size:15px;color:var(--ink3);font-weight:300;line-height:1.85;margin-bottom:16px;}
+.about-text p strong{color:var(--ink);font-weight:500;}
+.about-metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.about-metric{background:var(--white);border:1px solid var(--paper3);border-radius:var(--r2);padding:20px;}
+.about-metric-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--blue2);}
+.about-metric-label{font-size:12px;color:var(--ink3);margin-top:4px;font-weight:300;}
+.about-wikiloan{margin-top:24px;padding:16px 20px;background:var(--blue-pale);border-radius:var(--r2);display:flex;align-items:center;gap:12px;}
+.about-wikiloan-text{font-size:13px;color:var(--ink3);}
+.about-wikiloan-text strong{color:var(--ink);font-weight:500;}
+.about-wikiloan-link{margin-left:auto;font-size:13px;color:var(--blue2);font-weight:500;text-decoration:none;flex-shrink:0;}
+.about-wikiloan-link:hover{color:var(--blue);}
+
+/* ── DEMO WIDGET ── */
+.demo-section{background:var(--white);}
+.demo-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.demo-text .lead{margin-bottom:28px;}
+.demo-checklist{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.demo-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink3);font-weight:300;}
+.demo-check-icon{width:20px;height:20px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--blue2);flex-shrink:0;margin-top:1px;}
+.demo-preview{background:var(--paper);border:1px solid var(--paper3);border-radius:var(--r3);overflow:hidden;}
+.demo-bar{background:var(--ink);padding:10px 16px;display:flex;align-items:center;gap:6px;}
+.demo-bar-dot{width:8px;height:8px;border-radius:50%;}
+.demo-widget-body{padding:24px;}
+.demo-widget-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink);margin-bottom:16px;}
+.demo-field{margin-bottom:12px;}
+.demo-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px;}
+.demo-input{width:100%;padding:9px 12px;border:1px solid var(--paper3);border-radius:var(--r);background:var(--white);font-size:13px;color:var(--ink);font-family:'DM Sans',sans-serif;}
+.demo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.demo-widget-btn{width:100%;padding:11px;background:var(--blue2);color:var(--white);border:none;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;margin-top:4px;font-family:'DM Sans',sans-serif;}
+.demo-result{background:var(--blue-pale);border-radius:var(--r2);padding:12px 16px;margin-top:12px;display:none;}
+.demo-result-val{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink);font-weight:600;}
+.demo-result-label{font-size:11px;color:var(--ink3);}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--paper2);}
+.contact-card{background:var(--white);border:1px solid var(--paper3);border-radius:var(--r3);padding:48px;max-width:700px;margin:48px auto 0;}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.contact-sub{font-size:15px;color:var(--ink3);font-weight:300;margin-bottom:32px;}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.contact-form .full{grid-column:1/-1;}
+.field-lbl{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);font-weight:500;margin-bottom:6px;}
+.field-inp,.field-sel{width:100%;padding:11px 13px;border:1px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
+.field-inp:focus,.field-sel:focus{border-color:var(--blue2);background:var(--white);}
+.contact-success{display:none;text-align:center;padding:48px 0;}
+.cs-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--success);margin-bottom:8px;}
+.cs-text{font-size:15px;color:var(--ink3);font-weight:300;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:40px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);}
+.footer-logo span{color:var(--blue3);}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.25);}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--blue3);}
+.footer-wikiloan{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.4);}
+.footer-wikiloan a{color:var(--blue3);text-decoration:none;font-weight:500;}
+
+@media(max-width:900px){
+  .steps-grid,.tools-grid,.pricing-grid,.about-grid,.demo-inner,.contact-form{grid-template-columns:1fr;}
+  .hero-stats-row{display:none;}
+  nav .nav-links{display:none;}
+  .step-connector{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dr<span>Mortgage</span></div>
+  <div class="nav-links">
+    <a href="#outils">Nos outils</a>
+    <a href="#offres">Offres</a>
+    <a href="#about">À propos</a>
+    <a href="https://wikiloan.be" class="nav-pill">→ WikiLoan</a>
+    <a href="#contact" class="nav-cta">Demander une démo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker">
+      <div class="hero-kicker-dot"></div>
+      <span>Fintech belge · Outils hypothécaires professionnels</span>
+    </div>
+    <h1>Donnez à vos clients<br>les outils d'un <em>expert</em></h1>
+    <p class="hero-sub">DrMortgage fournit aux agences immobilières, promoteurs et courtiers une suite de simulateurs hypothécaires intégrables. Vos clients simulent, vous recevez les leads.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Demander une démo gratuite →</a>
+      <a href="#outils" class="btn-secondary">Voir nos outils</a>
+    </div>
+    <div class="hero-logos">
+      <span class="hero-logos-label">Utilisé par</span>
+      <span class="hero-logo-pill">Agences immo</span>
+      <span class="hero-logo-pill">Promoteurs</span>
+      <span class="hero-logo-pill">Courtiers crédit</span>
+      <span class="hero-logo-pill">Notaires</span>
+    </div>
+  </div>
+  <div class="hero-stats-row">
+    <div class="hero-stat">
+      <div class="hero-stat-val">6</div>
+      <div class="hero-stat-label">profils d'acquéreurs couverts</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">3</div>
+      <div class="hero-stat-label">régions belges (Barèmes 2024)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">100%</div>
+      <div class="hero-stat-label">intégrable sur votre site</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">Odoo</div>
+      <div class="hero-stat-label">leads dans votre CRM</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section how-section" id="comment">
+  <div class="section-inner">
+    <div class="kicker">Comment ça fonctionne</div>
+    <h2 class="h2">Simple à intégrer,<br>puissant pour vos clients</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Intégrez le widget</div>
+        <div class="step-desc">Une ligne de code suffit. Le simulateur s'adapte à votre charte graphique et s'intègre sur votre site en quelques minutes.</div>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Vos clients simulent</div>
+        <div class="step-desc">Frais d'acquisition, mensualité, capacité d'emprunt — tout calculé en temps réel selon leur profil et leur région.</div>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Les leads arrivent</div>
+        <div class="step-desc">Chaque simulation aboutit à un formulaire de contact. Les leads qualifiés arrivent directement dans votre CRM Odoo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTILS -->
+<div class="section tools-section" id="outils">
+  <div class="section-inner">
+    <div class="kicker">Nos outils</div>
+    <h2 class="h2">Une suite complète,<br>en constante évolution</h2>
+    <p class="lead" style="margin-bottom:0">Chaque outil est disponible en version intégrée sur votre site ou en lien vers WikiLoan, notre portail grand public.</p>
+    <div class="tools-grid">
+
+      <a href="/simulateurs/frais" class="tool-card">
+        <div class="tool-icon">🏛️</div>
+        <div class="tool-name">Simulateur de frais d'acquisition</div>
+        <div class="tool-desc">Droits d'enregistrement, honoraires notaire, frais d'hypothèque — calculés selon la région et le profil de l'acquéreur. Barèmes 2024 intégrés et mis à jour via l'admin.</div>
+        <span class="tool-tag tag-live">Disponible</span>
+        <div class="tool-arrow">→</div>
+      </a>
+
+      <a href="/simulateurs/credit" class="tool-card">
+        <div class="tool-icon">📊</div>
+        <div class="tool-name">Simulateur crédit par profil</div>
+        <div class="tool-desc">6 profils d'acquéreurs, formules Crescendo, Light Home, Terme Fixe… Mensualité, tableau d'amortissement, TAEG estimé. Idéal en première visite agence.</div>
+        <span class="tool-tag tag-live">Disponible</span>
+        <div class="tool-arrow">→</div>
+      </a>
+
+      <div class="tool-card soon">
+        <div class="tool-icon">💪</div>
+        <div class="tool-name">Simulateur de capacité d'emprunt</div>
+        <div class="tool-desc">Sur base du revenu, de l'apport ou du patrimoine. Votre client sait exactement ce qu'il peut se permettre avant même de visiter.</div>
+        <span class="tool-tag tag-soon">Bientôt disponible</span>
+      </div>
+
+      <div class="tool-card soon">
+        <div class="tool-icon">⚖️</div>
+        <div class="tool-name">Comparateur de taux</div>
+        <div class="tool-desc">Comparaison multi-établissements en temps réel. Belfius, Elantis, Krefima, HelloBank — les meilleures offres selon le profil du client.</div>
+        <span class="tool-tag tag-soon">Bientôt disponible</span>
+      </div>
+
+      <div class="tool-card soon">
+        <div class="tool-icon">📋</div>
+        <div class="tool-name">Checklist dossier de crédit</div>
+        <div class="tool-desc">Guide interactif étape par étape pour préparer un dossier bancaire solide. Réduisez les allers-retours et accélérez l'accord de principe.</div>
+        <span class="tool-tag tag-soon">Bientôt disponible</span>
+      </div>
+
+      <div class="tool-card soon">
+        <div class="tool-icon">⚡</div>
+        <div class="tool-name">Avantages partenaires</div>
+        <div class="tool-desc">Offres préférentielles énergie et internet pour vos acquéreurs. Un service à valeur ajoutée, sans effort supplémentaire de votre côté.</div>
+        <span class="tool-tag tag-soon">Bientôt disponible</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DEMO WIDGET -->
+<div class="section demo-section">
+  <div class="section-inner">
+    <div class="demo-inner">
+      <div class="demo-text">
+        <div class="kicker">Démo live</div>
+        <h2 class="h2">Voyez ce que<br>voient vos clients</h2>
+        <p class="lead">Le widget s'adapte à votre identité visuelle. Vos couleurs, votre logo, votre domaine. Le client ne quitte jamais votre univers.</p>
+        <div class="demo-checklist">
+          <div class="demo-check"><div class="demo-check-icon">✓</div>Résultat instantané, sans rechargement de page</div>
+          <div class="demo-check"><div class="demo-check-icon">✓</div>Formulaire de contact intégré à la fin de chaque simulation</div>
+          <div class="demo-check"><div class="demo-check-icon">✓</div>Lead qualifié envoyé dans votre CRM en temps réel</div>
+          <div class="demo-check"><div class="demo-check-icon">✓</div>Barèmes mis à jour depuis votre backoffice, sans toucher au code</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="display:inline-block">Intégrer sur mon site →</a>
+      </div>
+
+      <!-- Mini widget demo -->
+      <div class="demo-preview">
+        <div class="demo-bar">
+          <div class="demo-bar-dot" style="background:#ef4444"></div>
+          <div class="demo-bar-dot" style="background:#f59e0b"></div>
+          <div class="demo-bar-dot" style="background:#22c55e"></div>
+          <span style="font-size:11px;color:rgba(255,255,255,.3);margin-left:8px">votre-agence.be · Simulation crédit</span>
+        </div>
+        <div class="demo-widget-body">
+          <div class="demo-widget-title">Estimez votre mensualité</div>
+          <div class="demo-row">
+            <div class="demo-field">
+              <div class="demo-label">Prix du bien (€)</div>
+              <input class="demo-input" type="number" id="d-prix" value="280000">
+            </div>
+            <div class="demo-field">
+              <div class="demo-label">Durée</div>
+              <select class="demo-input" id="d-duree">
+                <option value="180">15 ans</option>
+                <option value="240">20 ans</option>
+                <option value="300" selected>25 ans</option>
+                <option value="360">30 ans</option>
+              </select>
+            </div>
+          </div>
+          <div class="demo-field">
+            <div class="demo-label">Taux débiteur (%)</div>
+            <input class="demo-input" type="number" id="d-taux" value="4.5" step="0.05">
+          </div>
+          <button class="demo-widget-btn" onclick="demoCalc()">Calculer →</button>
+          <div class="demo-result" id="demo-result">
+            <div class="demo-result-label">Mensualité estimée</div>
+            <div class="demo-result-val" id="demo-val">—</div>
+            <div style="font-size:11px;color:var(--ink3);margin-top:6px">Simulation non contractuelle · <a href="#contact" style="color:var(--blue2)">Être contacté par un expert →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFRES -->
+<div class="section pricing-section" id="offres">
+  <div class="section-inner">
+    <div class="kicker">Offres partenaires</div>
+    <h2 class="h2">Choisissez votre<br>niveau d'intégration</h2>
+    <p class="lead">Gratuit pour démarrer. Évolutif selon vos besoins. Aucun engagement.</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-badge">Starter</div>
+        <div class="pricing-name">Gratuit</div>
+        <div class="pricing-price">0€<sub>/mois</sub></div>
+        <div class="pricing-period">Pour découvrir</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Widget DrMortgage sur votre site</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>50 simulations par mois</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Leads reçus par email</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Branding DrMortgage visible</div>
+        </div>
+        <a href="#contact" class="pricing-btn">Commencer gratuitement</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">★ Le plus populaire</div>
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price">49€<sub>/mois</sub></div>
+        <div class="pricing-period">Par agence · HTVA</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Widget à votre charte graphique</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Simulations illimitées</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Leads dans votre CRM Odoo</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Dashboard des leads générés</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Accès à tous les simulateurs</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Support prioritaire</div>
+        </div>
+        <a href="#contact" class="pricing-btn">Démarrer l'essai 30 jours</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-badge">Réseau</div>
+        <div class="pricing-name">Sur devis</div>
+        <div class="pricing-price" style="font-size:28px">Parlons-en</div>
+        <div class="pricing-period">Multi-agences · API dédiée</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Déploiement réseau complet</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>API REST dédiée</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Intégration CRM sur mesure</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>Reporting consolidé multi-sites</div>
+          <div class="pricing-feature"><div class="pricing-feature-dot"></div>SLA garanti · Account manager</div>
+        </div>
+        <a href="#contact" class="pricing-btn">Nous contacter</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="kicker">Qui sommes-nous</div>
+        <h2 class="h2">Une fintech belge,<br>indépendante</h2>
+        <p>DrMortgage est une <strong>plateforme technologique belge</strong> dédiée au financement immobilier. Nous développons des outils de simulation et de qualification à destination des professionnels du secteur.</p>
+        <p>Notre mission : <strong>réduire la complexité</strong> du crédit hypothécaire pour les acquéreurs belges, et permettre aux professionnels de l'immo d'accompagner leurs clients dès le premier contact.</p>
+        <p>Nous sommes indépendants de toute institution bancaire. Nos simulateurs intègrent les barèmes officiels des trois régions belges, mis à jour en continu.</p>
+        <div class="about-wikiloan">
+          <div style="font-size:20px">🔗</div>
+          <div class="about-wikiloan-text"><strong>WikiLoan</strong> est notre portail grand public. Articles, guides, simulateurs accessibles à tous — pour que chaque futur propriétaire arrive informé.</div>
+          <a href="https://wikiloan.be" class="about-wikiloan-link">Visiter →</a>
+        </div>
+      </div>
+      <div class="about-metrics">
+        <div class="about-metric">
+          <div class="about-metric-val">3</div>
+          <div class="about-metric-label">Régions couvertes avec barèmes officiels</div>
+        </div>
+        <div class="about-metric">
+          <div class="about-metric-val">6+</div>
+          <div class="about-metric-label">Simulateurs développés ou en cours</div>
+        </div>
+        <div class="about-metric">
+          <div class="about-metric-val">100%</div>
+          <div class="about-metric-label">Indépendant de toute banque</div>
+        </div>
+        <div class="about-metric">
+          <div class="about-metric-val">24h</div>
+          <div class="about-metric-label">Délai de mise en relation courtier</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section contact-section" id="contact">
+  <div class="section-inner" style="text-align:center">
+    <div class="kicker" style="justify-content:center">Contact</div>
+    <h2 class="h2">Parlons de votre projet</h2>
+    <p class="lead" style="margin:0 auto">Une démo personnalisée, une question sur l'intégration, un partenariat — répondez-nous en moins de 24h.</p>
+    <div class="contact-card">
+      <div id="contact-form-wrap">
+        <div class="contact-title">Demander une démo</div>
+        <div class="contact-sub">Gratuit · Sans engagement · Réponse sous 24h</div>
+        <div class="contact-form">
+          <div>
+            <label class="field-lbl">Prénom</label>
+            <input class="field-inp" type="text" id="c-prenom" placeholder="Marie">
+          </div>
+          <div>
+            <label class="field-lbl">Nom</label>
+            <input class="field-inp" type="text" id="c-nom" placeholder="Dupont">
+          </div>
+          <div>
+            <label class="field-lbl">Email professionnel</label>
+            <input class="field-inp" type="email" id="c-email" placeholder="marie@agence.be">
+          </div>
+          <div>
+            <label class="field-lbl">Téléphone</label>
+            <input class="field-inp" type="tel" id="c-tel" placeholder="+32 4xx xx xx xx">
+          </div>
+          <div class="full">
+            <label class="field-lbl">Société / agence</label>
+            <input class="field-inp" type="text" id="c-societe" placeholder="Agence Immobilière Exemple">
+          </div>
+          <div class="full">
+            <label class="field-lbl">Vous êtes</label>
+            <select class="field-sel" id="c-type">
+              <option value="">Sélectionnez...</option>
+              <option>Agence immobilière</option>
+              <option>Promoteur immobilier</option>
+              <option>Courtier en crédit</option>
+              <option>Notaire</option>
+              <option>Autre professionnel</option>
+            </select>
+          </div>
+          <div class="full">
+            <label class="field-lbl">Ce qui vous intéresse</label>
+            <select class="field-sel" id="c-interet">
+              <option value="">Sélectionnez...</option>
+              <option>Widget Starter (gratuit)</option>
+              <option>Offre Pro (49€/mois)</option>
+              <option>Offre Réseau (multi-agences)</option>
+              <option>Partenariat courtier — achat de leads</option>
+              <option>Je veux juste en savoir plus</option>
+            </select>
+          </div>
+          <div class="full">
+            <button class="btn-primary" style="width:100%;padding:14px" onclick="submitContact()">Envoyer ma demande →</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;font-size:12px;color:var(--ink4);text-align:center">🔒 Données confidentielles · RGPD · Jamais revendues</div>
+      </div>
+      <div class="contact-success" id="contact-success">
+        <div style="font-size:40px;margin-bottom:16px">✅</div>
+        <div class="cs-title">Demande bien reçue</div>
+        <div class="cs-text">Nous vous contactons dans les 24 heures ouvrables.<br>En attendant, explorez nos outils sur WikiLoan.</div>
+        <a href="https://wikiloan.be" style="display:inline-block;margin-top:20px;color:var(--blue2);font-weight:500;text-decoration:none">Visiter WikiLoan →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dr<span>Mortgage</span></div>
+  <div class="footer-wikiloan">Portail grand public : <a href="https://wikiloan.be">WikiLoan.be</a></div>
+  <div class="footer-copy">© 2024 DrMortgage · Fintech belge indépendante</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="/admin/" style="opacity:.15">Admin</a>
+  </div>
+</footer>
+
+<script>
+// Demo widget calc
+function demoCalc() {
+  const prix = +document.getElementById('d-prix').value || 280000;
+  const mois = +document.getElementById('d-duree').value || 300;
+  const taux = +document.getElementById('d-taux').value / 100 || 0.045;
+  const r = taux / 12;
+  const mens = r === 0 ? prix / mois : prix * r / (1 - Math.pow(1 + r, -mois));
+  document.getElementById('demo-val').textContent = Math.round(mens).toLocaleString('fr-BE') + ' €';
+  document.getElementById('demo-result').style.display = 'block';
+}
+
+// Contact form
+function submitContact() {
+  const prenom = document.getElementById('c-prenom').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const societe = document.getElementById('c-societe').value.trim();
+  if (!prenom || !email || !societe) {
+    alert('Veuillez remplir prénom, email et société.');
+    return;
+  }
+  const lead = {
+    prenom, email, societe,
+    nom: document.getElementById('c-nom').value,
+    tel: document.getElementById('c-tel').value,
+    type: document.getElementById('c-type').value,
+    interet: document.getElementById('c-interet').value,
+    source: 'DrMortgage B2B',
+    timestamp: new Date().toISOString()
+  };
+  // Stocker localement + log (connecter Odoo ici)
+  const leads = JSON.parse(localStorage.getItem('drmortgage_b2b_leads') || '[]');
+  leads.push(lead);
+  localStorage.setItem('drmortgage_b2b_leads', JSON.stringify(leads));
+  console.log('B2B Lead:', lead);
+  document.getElementById('contact-form-wrap').style.display = 'none';
+  document.getElementById('contact-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
